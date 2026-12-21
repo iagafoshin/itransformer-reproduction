@@ -1,0 +1,108 @@
+# cwd: TSLib
+# cmd: /Users/ivanagafoshin/Code/dl-project-agent/.venv-tslib/bin/python -u run.py --task_name long_term_forecast --is_training 0 --root_path ../iTransformer/dataset/ETT-small/ --data_path ETTh1.csv --model_id ETTh1_96_192 --model RLinear --data ETTh1 --features M --seq_len 96 --label_len 48 --pred_len 192 --enc_in 7 --dec_in 7 --c_out 7 --des norm1_seed2024 --batch_size 128 --learning_rate 0.005 --dropout 0.1 --train_epochs 15 --patience 10 --itr 1 --fix_seed 2024 --no_use_gpu --num_workers 0 --test_batch_size 32 --test_drop_last 1
+# threads: 1
+# start: 2026-12-19 16:57:43
+Using cpu or mps
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        0                   
+  Model ID:           ETTh1_96_192        Model:              RLinear             
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ../iTransformer/dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       15                  Batch Size:         128                 
+  Patience:           10                  Learning Rate:      0.005               
+  Des:                norm1_seed2024      Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            0                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use CPU
+🚀 Lazy Loading: RLinear ...
+>>>>>>>testing : long_term_forecast_ETTh1_96_192_RLinear_ETTh1_ftM_sl96_ll48_pl192_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_norm1_seed2024_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2689
+loading model
+test shape: (2688, 192, 7) (2688, 192, 7)
+test shape: (2688, 192, 7) (2688, 192, 7)
+mse:0.4334503412246704, mae:0.4206428527832031, dtw:Not calculated
+# end: 2026-12-19 16:57:46, seconds: 3.1, returncode: 0
+# cwd: TSLib
+# cmd: /Users/ivanagafoshin/Code/dl-project-agent/.venv-tslib/bin/python -u run.py --task_name long_term_forecast --is_training 0 --root_path ../iTransformer/dataset/ETT-small/ --data_path ETTh1.csv --model_id ETTh1_96_192 --model RLinear --data ETTh1 --features M --seq_len 96 --label_len 48 --pred_len 192 --enc_in 7 --dec_in 7 --c_out 7 --des norm1_seed2024 --batch_size 128 --learning_rate 0.005 --dropout 0.1 --train_epochs 15 --patience 10 --itr 1 --fix_seed 2024 --no_use_gpu --num_workers 0 --test_batch_size 32 --test_drop_last 0
+# threads: 1
+# start: 2026-12-19 16:57:46
+Using cpu or mps
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        0                   
+  Model ID:           ETTh1_96_192        Model:              RLinear             
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ../iTransformer/dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       15                  Batch Size:         128                 
+  Patience:           10                  Learning Rate:      0.005               
+  Des:                norm1_seed2024      Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            0                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use CPU
+🚀 Lazy Loading: RLinear ...
+>>>>>>>testing : long_term_forecast_ETTh1_96_192_RLinear_ETTh1_ftM_sl96_ll48_pl192_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_norm1_seed2024_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2689
+loading model
+test shape: (2689, 192, 7) (2689, 192, 7)
+test shape: (2689, 192, 7) (2689, 192, 7)
+mse:0.43344929814338684, mae:0.4206332266330719, dtw:Not calculated
+# end: 2026-12-19 16:57:49, seconds: 2.8, returncode: 0

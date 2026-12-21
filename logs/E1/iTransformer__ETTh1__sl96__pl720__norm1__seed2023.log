@@ -1,0 +1,65 @@
+# cwd: iTransformer
+# cmd: /Users/ivanagafoshin/Code/dl-project-agent/.venv/bin/python -u run.py --is_training 1 --root_path ./dataset/ETT-small/ --data_path ETTh1.csv --model_id ETTh1_96_720 --model iTransformer --data ETTh1 --features M --seq_len 96 --pred_len 720 --e_layers 2 --enc_in 7 --dec_in 7 --c_out 7 --des norm1_seed2023 --d_model 512 --d_ff 512 --itr 1 --seed 2023 --num_workers 0
+# threads: 1
+# start: 2026-12-18 19:31:17
+Args in experiment:
+Namespace(is_training=1, model_id='ETTh1_96_720', model='iTransformer', data='ETTh1', root_path='./dataset/ETT-small/', data_path='ETTh1.csv', features='M', target='OT', freq='h', checkpoints='./checkpoints/', seq_len=96, label_len=48, pred_len=720, enc_in=7, dec_in=7, c_out=7, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=512, moving_avg=25, factor=1, distil=True, dropout=0.1, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=0, itr=1, train_epochs=10, batch_size=32, patience=3, learning_rate=0.0001, des='norm1_seed2023', loss='MSE', lradj='type1', use_amp=False, use_gpu=False, gpu=0, use_multi_gpu=False, devices='0,1,2,3', exp_name='MTSF', channel_independence=False, inverse=False, class_strategy='projection', target_root_path='./data/electricity/', target_data_path='electricity.csv', efficient_training=False, use_norm=True, partial_start_index=0, seed=2023, test_batch_size=0, test_drop_last=-1)
+Use CPU
+>>>>>>>start training : ETTh1_96_720_iTransformer_ETTh1_M_ft96_sl48_ll720_pl512_dm8_nh2_el1_dl512_df1_fctimeF_ebTrue_dtnorm1_seed2023_projection_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7825
+val 2161
+test 2161
+	iters: 100, epoch: 1 | loss: 0.6492442
+	speed: 0.5368s/iter; left time: 1256.6692s
+	iters: 200, epoch: 1 | loss: 0.4907368
+	speed: 0.5171s/iter; left time: 1158.8793s
+Epoch: 1 cost time: 128.41773390769958
+Epoch: 1, Steps: 244 | Train Loss: 0.6481060 Vali Loss: 1.5572593 Test Loss: 0.5086052
+Validation loss decreased (inf --> 1.557259).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.6196678
+	speed: 1.1642s/iter; left time: 2441.3420s
+	iters: 200, epoch: 2 | loss: 0.6012885
+	speed: 0.5545s/iter; left time: 1107.3800s
+Epoch: 2 cost time: 143.44509387016296
+Epoch: 2, Steps: 244 | Train Loss: 0.5841243 Vali Loss: 1.5669703 Test Loss: 0.4832292
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.4981389
+	speed: 1.8473s/iter; left time: 3423.1042s
+	iters: 200, epoch: 3 | loss: 0.5087549
+	speed: 0.9268s/iter; left time: 1624.6935s
+Epoch: 3 cost time: 208.4142599105835
+Epoch: 3, Steps: 244 | Train Loss: 0.5482156 Vali Loss: 1.5552917 Test Loss: 0.5016028
+Validation loss decreased (1.557259 --> 1.555292).  Saving model ...
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.5682517
+	speed: 1.5071s/iter; left time: 2424.9713s
+	iters: 200, epoch: 4 | loss: 0.5354313
+	speed: 0.6247s/iter; left time: 942.6175s
+Epoch: 4 cost time: 157.72642278671265
+Epoch: 4, Steps: 244 | Train Loss: 0.5318856 Vali Loss: 1.5722115 Test Loss: 0.5101660
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.25e-05
+	iters: 100, epoch: 5 | loss: 0.5661163
+	speed: 1.4062s/iter; left time: 1919.4202s
+	iters: 200, epoch: 5 | loss: 0.4637047
+	speed: 0.7498s/iter; left time: 948.5343s
+Epoch: 5 cost time: 179.2388436794281
+Epoch: 5, Steps: 244 | Train Loss: 0.5250520 Vali Loss: 1.5700215 Test Loss: 0.5223827
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-06
+	iters: 100, epoch: 6 | loss: 0.5435602
+	speed: 1.5239s/iter; left time: 1708.2888s
+	iters: 200, epoch: 6 | loss: 0.4850305
+	speed: 0.6084s/iter; left time: 621.1828s
+Epoch: 6 cost time: 160.1076307296753
+Epoch: 6, Steps: 244 | Train Loss: 0.5216338 Vali Loss: 1.5767031 Test Loss: 0.5148795
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : ETTh1_96_720_iTransformer_ETTh1_M_ft96_sl48_ll720_pl512_dm8_nh2_el1_dl512_df1_fctimeF_ebTrue_dtnorm1_seed2023_projection_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+test shape: (2161, 1, 720, 7) (2161, 1, 720, 7)
+test shape: (2161, 720, 7) (2161, 720, 7)
+mse:0.5016030073165894, mae:0.49027544260025024
+# end: 2026-12-18 19:52:40, seconds: 1283.2, returncode: 0

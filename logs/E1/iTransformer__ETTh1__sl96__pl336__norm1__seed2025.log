@@ -1,0 +1,57 @@
+# cwd: iTransformer
+# cmd: /Users/ivanagafoshin/Code/dl-project-agent/.venv/bin/python -u run.py --is_training 1 --root_path ./dataset/ETT-small/ --data_path ETTh1.csv --model_id ETTh1_96_336 --model iTransformer --data ETTh1 --features M --seq_len 96 --pred_len 336 --e_layers 2 --enc_in 7 --dec_in 7 --c_out 7 --des norm1_seed2025 --d_model 512 --d_ff 512 --itr 1 --seed 2025 --num_workers 0
+# threads: 1
+# start: 2026-12-18 19:38:19
+Args in experiment:
+Namespace(is_training=1, model_id='ETTh1_96_336', model='iTransformer', data='ETTh1', root_path='./dataset/ETT-small/', data_path='ETTh1.csv', features='M', target='OT', freq='h', checkpoints='./checkpoints/', seq_len=96, label_len=48, pred_len=336, enc_in=7, dec_in=7, c_out=7, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=512, moving_avg=25, factor=1, distil=True, dropout=0.1, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=0, itr=1, train_epochs=10, batch_size=32, patience=3, learning_rate=0.0001, des='norm1_seed2025', loss='MSE', lradj='type1', use_amp=False, use_gpu=False, gpu=0, use_multi_gpu=False, devices='0,1,2,3', exp_name='MTSF', channel_independence=False, inverse=False, class_strategy='projection', target_root_path='./data/electricity/', target_data_path='electricity.csv', efficient_training=False, use_norm=True, partial_start_index=0, seed=2025, test_batch_size=0, test_drop_last=-1, use_mps=0)
+Use CPU
+>>>>>>>start training : ETTh1_96_336_iTransformer_ETTh1_M_ft96_sl48_ll336_pl512_dm8_nh2_el1_dl512_df1_fctimeF_ebTrue_dtnorm1_seed2025_projection_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8209
+val 2545
+test 2545
+	iters: 100, epoch: 1 | loss: 0.5398123
+	speed: 0.8925s/iter; left time: 2196.3722s
+	iters: 200, epoch: 1 | loss: 0.4747690
+	speed: 0.8426s/iter; left time: 1989.2904s
+Epoch: 1 cost time: 209.46108508110046
+Epoch: 1, Steps: 256 | Train Loss: 0.5239628 Vali Loss: 1.2884377 Test Loss: 0.4895735
+Validation loss decreased (inf --> 1.288438).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.4320062
+	speed: 1.5621s/iter; left time: 3444.4791s
+	iters: 200, epoch: 2 | loss: 0.4560986
+	speed: 0.5817s/iter; left time: 1224.5339s
+Epoch: 2 cost time: 158.01733303070068
+Epoch: 2, Steps: 256 | Train Loss: 0.4721929 Vali Loss: 1.2848932 Test Loss: 0.4805086
+Validation loss decreased (1.288438 --> 1.284893).  Saving model ...
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.4783529
+	speed: 1.7114s/iter; left time: 3335.4357s
+	iters: 200, epoch: 3 | loss: 0.3993222
+	speed: 0.7006s/iter; left time: 1295.4871s
+Epoch: 3 cost time: 186.89159870147705
+Epoch: 3, Steps: 256 | Train Loss: 0.4471115 Vali Loss: 1.3056651 Test Loss: 0.4895065
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.4559533
+	speed: 1.5699s/iter; left time: 2657.8234s
+	iters: 200, epoch: 4 | loss: 0.4331453
+	speed: 0.6025s/iter; left time: 959.8055s
+Epoch: 4 cost time: 159.1896960735321
+Epoch: 4, Steps: 256 | Train Loss: 0.4357588 Vali Loss: 1.2992355 Test Loss: 0.4864666
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 1.25e-05
+	iters: 100, epoch: 5 | loss: 0.4858265
+	speed: 1.4991s/iter; left time: 2154.2203s
+	iters: 200, epoch: 5 | loss: 0.5101607
+	speed: 0.7007s/iter; left time: 936.8366s
+Epoch: 5 cost time: 173.63626194000244
+Epoch: 5, Steps: 256 | Train Loss: 0.4302654 Vali Loss: 1.2981834 Test Loss: 0.4898564
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : ETTh1_96_336_iTransformer_ETTh1_M_ft96_sl48_ll336_pl512_dm8_nh2_el1_dl512_df1_fctimeF_ebTrue_dtnorm1_seed2025_projection_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+test shape: (2545, 1, 336, 7) (2545, 1, 336, 7)
+test shape: (2545, 336, 7) (2545, 336, 7)
+mse:0.48050832748413086, mae:0.4571214020252228
+# end: 2026-12-18 19:58:02, seconds: 1183.3, returncode: 0

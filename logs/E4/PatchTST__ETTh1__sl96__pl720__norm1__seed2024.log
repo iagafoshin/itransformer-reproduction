@@ -1,0 +1,89 @@
+# cwd: TSLib
+# cmd: /Users/ivanagafoshin/Code/dl-project-agent/.venv-tslib/bin/python -u run.py --task_name long_term_forecast --is_training 1 --root_path ../iTransformer/dataset/ETT-small/ --data_path ETTh1.csv --model_id ETTh1_96_720 --model PatchTST --data ETTh1 --features M --seq_len 96 --label_len 48 --pred_len 720 --e_layers 1 --d_layers 1 --factor 3 --enc_in 7 --dec_in 7 --c_out 7 --des norm1_seed2024 --n_heads 16 --itr 1 --fix_seed 2024 --no_use_gpu --num_workers 0
+# threads: 1
+# start: 2026-12-19 08:03:58
+Using cpu or mps
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh1_96_720        Model:              PatchTST            
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ../iTransformer/dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           720                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            512                 
+  n heads:            16                  e layers:           1                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       10                  Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                norm1_seed2024      Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            0                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use CPU
+🚀 Lazy Loading: PatchTST ...
+>>>>>>>start training : long_term_forecast_ETTh1_96_720_PatchTST_ETTh1_ftM_sl96_ll48_pl720_dm512_nh16_el1_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_norm1_seed2024_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7825
+val 2161
+test 2161
+	iters: 100, epoch: 1 | loss: 0.6134095
+	speed: 5.0680s/iter; left time: 11914.8907s
+	iters: 200, epoch: 1 | loss: 0.5925272
+	speed: 5.0496s/iter; left time: 11366.6494s
+Epoch: 1 cost time: 1236.284226179123
+Epoch: 1, Steps: 245 | Train Loss: 0.6547787 Vali Loss: 1.5795297 Test Loss: 0.4963371
+Validation loss decreased (inf --> 1.579530).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.7045028
+	speed: 13.7934s/iter; left time: 29048.8808s
+	iters: 200, epoch: 2 | loss: 0.5699691
+	speed: 5.0426s/iter; left time: 10115.5447s
+Epoch: 2 cost time: 1233.6930620670319
+Epoch: 2, Steps: 245 | Train Loss: 0.6141612 Vali Loss: 1.6083916 Test Loss: 0.5195016
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.6378069
+	speed: 13.8284s/iter; left time: 25734.5944s
+	iters: 200, epoch: 3 | loss: 0.6014051
+	speed: 5.0543s/iter; left time: 8900.5847s
+Epoch: 3 cost time: 1236.5171101093292
+Epoch: 3, Steps: 245 | Train Loss: 0.5839126 Vali Loss: 1.5886177 Test Loss: 0.5177978
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.5580764
+	speed: 13.8248s/iter; left time: 22340.9145s
+	iters: 200, epoch: 4 | loss: 0.6148575
+	speed: 5.0543s/iter; left time: 7662.3471s
+Epoch: 4 cost time: 1234.9333457946777
+Epoch: 4, Steps: 245 | Train Loss: 0.5729550 Vali Loss: 1.5972477 Test Loss: 0.5065523
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTh1_96_720_PatchTST_ETTh1_ftM_sl96_ll48_pl720_dm512_nh16_el1_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_norm1_seed2024_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+test shape: (2161, 720, 7) (2161, 720, 7)
+test shape: (2161, 720, 7) (2161, 720, 7)
+mse:0.4953520894050598, mae:0.4861428737640381, dtw:Not calculated
+# end: 2026-12-19 10:15:19, seconds: 7881.5, returncode: 0
