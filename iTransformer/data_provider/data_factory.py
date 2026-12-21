@@ -21,6 +21,11 @@ def data_provider(args, flag):
         shuffle_flag = False
         drop_last = True
         batch_size = 1  # bsz=1 for evaluation
+        # repro: проверка drop_last. По умолчанию (0 и -1) поведение авторов не меняется
+        if getattr(args, 'test_batch_size', 0) > 0:
+            batch_size = args.test_batch_size
+        if getattr(args, 'test_drop_last', -1) >= 0:
+            drop_last = bool(args.test_drop_last)
         freq = args.freq
     elif flag == 'pred':
         shuffle_flag = False

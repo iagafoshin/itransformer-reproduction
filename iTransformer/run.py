@@ -84,6 +84,9 @@ if __name__ == '__main__':
 
     # repro: сид задается флагом (у авторов было зашито fix_seed = 2023)
     parser.add_argument('--seed', type=int, default=2023, help='random seed')
+    # repro: режим тестового лоадера для проверки drop_last (по умолчанию как у авторов: batch_size=1, drop_last=True)
+    parser.add_argument('--test_batch_size', type=int, default=0, help='test batch size, 0 = as in original code')
+    parser.add_argument('--test_drop_last', type=int, default=-1, help='test drop_last 0/1, -1 = as in original code')
 
     args = parser.parse_args()
 

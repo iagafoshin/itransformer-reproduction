@@ -7,11 +7,6 @@ import random
 import numpy as np
 
 if __name__ == '__main__':
-    fix_seed = 2021
-    random.seed(fix_seed)
-    torch.manual_seed(fix_seed)
-    np.random.seed(fix_seed)
-
     parser = argparse.ArgumentParser(description='TimesNet')
 
     # basic config
@@ -156,7 +151,19 @@ if __name__ == '__main__':
     parser.add_argument('--top_p', type=float, default=0.5, help='Dynamic Routing in MoE')
     parser.add_argument('--pos', type=int, choices=[0, 1], default=1, help='Positional Embedding. Set pos to 0 or 1')
 
+    # repro: сид задается флагом (в TSLib было зашито fix_seed = 2021; --seed уже занят аугментацией)
+    parser.add_argument('--fix_seed', type=int, default=2021, help='random seed')
+    # repro: режим тестового лоадера для проверки drop_last (по умолчанию как в TSLib: batch_size=args.batch_size, drop_last=False)
+    parser.add_argument('--test_batch_size', type=int, default=0, help='test batch size, 0 = as in original code')
+    parser.add_argument('--test_drop_last', type=int, default=-1, help='test drop_last 0/1, -1 = as in original code')
+
     args = parser.parse_args()
+
+    fix_seed = args.fix_seed
+    random.seed(fix_seed)
+    torch.manual_seed(fix_seed)
+    np.random.seed(fix_seed)
+
     if torch.cuda.is_available() and args.use_gpu:
         args.device = torch.device('cuda:{}'.format(args.gpu))
         print('Using GPU')

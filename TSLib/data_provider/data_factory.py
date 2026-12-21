@@ -64,6 +64,12 @@ def data_provider(args, flag):
     else:
         if args.data == 'm4':
             drop_last = False
+        # repro: проверка drop_last. По умолчанию (0 и -1) поведение TSLib не меняется
+        if flag == 'test' or flag == 'TEST':
+            if getattr(args, 'test_batch_size', 0) > 0:
+                batch_size = args.test_batch_size
+            if getattr(args, 'test_drop_last', -1) >= 0:
+                drop_last = bool(args.test_drop_last)
         data_set = Data(
             args = args,
             root_path=args.root_path,
