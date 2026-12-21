@@ -9,3 +9,15 @@ paper/paper.txt
 .DS_Store
 TASK.md
 iTransformer/result_long_term_forecast.txt
+.venv-tslib/
+TSLib/dataset/
+TSLib/checkpoints/
+TSLib/results/
+TSLib/test_results/
+TSLib/result_long_term_forecast.txt
+.venv
+.venv-mps/
+logs/*.pid
+repro/STOP
+logs/locks/
+study/
