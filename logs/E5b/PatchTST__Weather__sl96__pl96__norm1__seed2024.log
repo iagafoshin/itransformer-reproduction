@@ -1,0 +1,135 @@
+# cwd: TSLib
+# cmd: /Users/ivanagafoshin/Code/dl-project-agent/.venv-mps/bin/python -u run.py --task_name long_term_forecast --is_training 1 --root_path ../iTransformer/dataset/weather/ --data_path weather.csv --model_id Weather_96_96 --model PatchTST --data custom --features M --seq_len 96 --label_len 48 --pred_len 96 --e_layers 2 --d_layers 1 --factor 3 --enc_in 21 --dec_in 21 --c_out 21 --des norm1_seed2024 --itr 1 --n_heads 4 --train_epochs 3 --fix_seed 2024 --gpu_type mps --num_workers 0
+# threads: 1
+# start: 2026-12-18 22:01:04
+Using cpu or mps
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           Weather_96_96       Model:              PatchTST            
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ../iTransformer/dataset/weather/
+  Data Path:          weather.csv         Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             21                  Dec In:             21                  
+  C Out:              21                  d model:            512                 
+  n heads:            4                   e layers:           2                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       3                   Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                norm1_seed2024      Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: mps
+🚀 Lazy Loading: PatchTST ...
+>>>>>>>start training : long_term_forecast_Weather_96_96_PatchTST_custom_ftM_sl96_ll48_pl96_dm512_nh4_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_norm1_seed2024_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 36696
+val 5175
+test 10444
+	iters: 100, epoch: 1 | loss: 0.3985148
+	speed: 0.8503s/iter; left time: 2841.6197s
+	iters: 200, epoch: 1 | loss: 0.3614544
+	speed: 0.8640s/iter; left time: 2801.0821s
+	iters: 300, epoch: 1 | loss: 0.3904549
+	speed: 1.0054s/iter; left time: 3159.0325s
+	iters: 400, epoch: 1 | loss: 0.3854515
+	speed: 1.0079s/iter; left time: 3066.0014s
+	iters: 500, epoch: 1 | loss: 0.5190442
+	speed: 1.0080s/iter; left time: 2965.4508s
+	iters: 600, epoch: 1 | loss: 0.4903894
+	speed: 1.0151s/iter; left time: 2884.8244s
+	iters: 700, epoch: 1 | loss: 0.5113004
+	speed: 1.0032s/iter; left time: 2750.7245s
+	iters: 800, epoch: 1 | loss: 0.3772388
+	speed: 0.9832s/iter; left time: 2597.5744s
+	iters: 900, epoch: 1 | loss: 0.5243418
+	speed: 1.0349s/iter; left time: 2630.7287s
+	iters: 1000, epoch: 1 | loss: 0.3645431
+	speed: 1.0103s/iter; left time: 2467.1015s
+	iters: 1100, epoch: 1 | loss: 0.4869446
+	speed: 0.9810s/iter; left time: 2297.4654s
+Epoch: 1 cost time: 1120.3543980121613
+Epoch: 1, Steps: 1147 | Train Loss: 0.5171359 Vali Loss: 0.4505759 Test Loss: 0.1854328
+Validation loss decreased (inf --> 0.450576).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.7640778
+	speed: 3.4005s/iter; left time: 7464.1220s
+	iters: 200, epoch: 2 | loss: 0.3787054
+	speed: 1.0229s/iter; left time: 2142.8918s
+	iters: 300, epoch: 2 | loss: 0.3498192
+	speed: 0.9965s/iter; left time: 1987.9358s
+	iters: 400, epoch: 2 | loss: 0.4551133
+	speed: 0.9829s/iter; left time: 1862.5975s
+	iters: 500, epoch: 2 | loss: 0.3585455
+	speed: 1.0493s/iter; left time: 1883.4377s
+	iters: 600, epoch: 2 | loss: 0.3455580
+	speed: 1.0711s/iter; left time: 1815.5707s
+	iters: 700, epoch: 2 | loss: 0.3139157
+	speed: 0.9647s/iter; left time: 1538.7497s
+	iters: 800, epoch: 2 | loss: 0.3144159
+	speed: 0.9670s/iter; left time: 1445.6850s
+	iters: 900, epoch: 2 | loss: 0.3870979
+	speed: 0.9903s/iter; left time: 1381.4710s
+	iters: 1000, epoch: 2 | loss: 0.3006243
+	speed: 1.0146s/iter; left time: 1313.8946s
+	iters: 1100, epoch: 2 | loss: 0.2733251
+	speed: 1.0009s/iter; left time: 1196.1245s
+Epoch: 2 cost time: 1147.9741396903992
+Epoch: 2, Steps: 1147 | Train Loss: 0.4883503 Vali Loss: 0.4404793 Test Loss: 0.1772569
+Validation loss decreased (0.450576 --> 0.440479).  Saving model ...
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.3508156
+	speed: 3.3840s/iter; left time: 3546.4309s
+	iters: 200, epoch: 3 | loss: 0.7069610
+	speed: 1.0858s/iter; left time: 1029.3683s
+	iters: 300, epoch: 3 | loss: 0.3898166
+	speed: 1.0699s/iter; left time: 907.2957s
+	iters: 400, epoch: 3 | loss: 0.4210972
+	speed: 0.8826s/iter; left time: 660.1552s
+	iters: 500, epoch: 3 | loss: 0.3376670
+	speed: 0.8930s/iter; left time: 578.6589s
+	iters: 600, epoch: 3 | loss: 0.3768891
+	speed: 0.8505s/iter; left time: 466.0744s
+	iters: 700, epoch: 3 | loss: 0.3176835
+	speed: 0.8754s/iter; left time: 392.1612s
+	iters: 800, epoch: 3 | loss: 0.3802206
+	speed: 0.9122s/iter; left time: 317.4595s
+	iters: 900, epoch: 3 | loss: 0.2582618
+	speed: 0.9816s/iter; left time: 243.4248s
+	iters: 1000, epoch: 3 | loss: 1.5413294
+	speed: 0.9695s/iter; left time: 143.4847s
+	iters: 1100, epoch: 3 | loss: 1.3208505
+	speed: 0.9840s/iter; left time: 47.2328s
+Epoch: 3 cost time: 1093.6455731391907
+Epoch: 3, Steps: 1147 | Train Loss: 0.4718516 Vali Loss: 0.4373718 Test Loss: 0.1756207
+Validation loss decreased (0.440479 --> 0.437372).  Saving model ...
+Updating learning rate to 2.5e-05
+>>>>>>>testing : long_term_forecast_Weather_96_96_PatchTST_custom_ftM_sl96_ll48_pl96_dm512_nh4_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_norm1_seed2024_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 10444
+test shape: (10444, 96, 21) (10444, 96, 21)
+test shape: (10444, 96, 21) (10444, 96, 21)
+mse:0.17587758600711823, mae:0.21763084828853607, dtw:Not calculated
+# end: 2026-12-18 23:09:01, seconds: 4076.8, returncode: 0

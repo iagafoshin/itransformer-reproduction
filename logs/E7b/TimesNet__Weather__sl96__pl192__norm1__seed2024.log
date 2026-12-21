@@ -1,0 +1,83 @@
+# cwd: TSLib
+# cmd: /Users/ivanagafoshin/Code/dl-project-agent/.venv-mps/bin/python -u run.py --task_name long_term_forecast --is_training 1 --root_path ../iTransformer/dataset/weather/ --data_path weather.csv --model_id Weather_96_192 --model TimesNet --data custom --features M --seq_len 96 --label_len 48 --pred_len 192 --e_layers 2 --d_layers 1 --factor 3 --enc_in 21 --dec_in 21 --c_out 21 --d_model 32 --d_ff 32 --top_k 5 --des norm1_seed2024 --itr 1 --train_epochs 1 --fix_seed 2024 --gpu_type mps --num_workers 0
+# threads: 1
+# start: 2026-12-19 22:28:33
+Using cpu or mps
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           Weather_96_192      Model:              TimesNet            
+
+[1mData Loader[0m
+  Data:               custom              Root Path:          ../iTransformer/dataset/weather/
+  Data Path:          weather.csv         Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           192                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             21                  Dec In:             21                  
+  C Out:              21                  d model:            32                  
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               32                  
+  Moving Avg:         25                  Factor:             3                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       1                   Batch Size:         32                  
+  Patience:           3                   Learning Rate:      0.0001              
+  Des:                norm1_seed2024      Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: mps
+🚀 Lazy Loading: TimesNet ...
+>>>>>>>start training : long_term_forecast_Weather_96_192_TimesNet_custom_ftM_sl96_ll48_pl192_dm32_nh8_el2_dl1_df32_expand2_dc4_fc3_ebtimeF_dtTrue_norm1_seed2024_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 36600
+val 5079
+test 10348
+	iters: 100, epoch: 1 | loss: 0.4614416
+	speed: 0.1270s/iter; left time: 132.7425s
+	iters: 200, epoch: 1 | loss: 0.8904299
+	speed: 0.1164s/iter; left time: 109.9561s
+	iters: 300, epoch: 1 | loss: 0.4371017
+	speed: 0.1191s/iter; left time: 100.6701s
+	iters: 400, epoch: 1 | loss: 0.4507330
+	speed: 0.1196s/iter; left time: 89.1142s
+	iters: 500, epoch: 1 | loss: 0.5208052
+	speed: 0.1189s/iter; left time: 76.6737s
+	iters: 600, epoch: 1 | loss: 0.3748631
+	speed: 0.1193s/iter; left time: 65.0352s
+	iters: 700, epoch: 1 | loss: 0.5730769
+	speed: 0.1205s/iter; left time: 53.6120s
+	iters: 800, epoch: 1 | loss: 0.8891605
+	speed: 0.1201s/iter; left time: 41.4314s
+	iters: 900, epoch: 1 | loss: 0.4393424
+	speed: 0.1202s/iter; left time: 29.4601s
+	iters: 1000, epoch: 1 | loss: 0.3375880
+	speed: 0.1204s/iter; left time: 17.4642s
+	iters: 1100, epoch: 1 | loss: 0.8357739
+	speed: 0.1196s/iter; left time: 5.3811s
+Epoch: 1 cost time: 136.8692626953125
+Epoch: 1, Steps: 1144 | Train Loss: 0.5504618 Vali Loss: 0.5063932 Test Loss: 0.2363396
+Validation loss decreased (inf --> 0.506393).  Saving model ...
+Updating learning rate to 0.0001
+>>>>>>>testing : long_term_forecast_Weather_96_192_TimesNet_custom_ftM_sl96_ll48_pl192_dm32_nh8_el2_dl1_df32_expand2_dc4_fc3_ebtimeF_dtTrue_norm1_seed2024_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 10348
+test shape: (10348, 192, 21) (10348, 192, 21)
+test shape: (10348, 192, 21) (10348, 192, 21)
+mse:0.23667851090431213, mae:0.2737872004508972, dtw:Not calculated
+# end: 2026-12-19 22:31:28, seconds: 174.5, returncode: 0

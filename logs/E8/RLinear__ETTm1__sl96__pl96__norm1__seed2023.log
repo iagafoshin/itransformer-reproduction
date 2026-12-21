@@ -1,0 +1,145 @@
+# cwd: TSLib
+# cmd: /Users/ivanagafoshin/Code/dl-project-agent/.venv-mps/bin/python -u run.py --task_name long_term_forecast --is_training 1 --root_path ../iTransformer/dataset/ETT-small/ --data_path ETTm1.csv --model_id ETTm1_96_96 --model RLinear --data ETTm1 --features M --seq_len 96 --label_len 48 --pred_len 96 --enc_in 7 --dec_in 7 --c_out 7 --des norm1_seed2023 --batch_size 128 --learning_rate 0.005 --dropout 0.1 --train_epochs 15 --patience 10 --itr 1 --fix_seed 2023 --gpu_type mps --num_workers 0
+# threads: 1
+# start: 2026-12-19 01:47:25
+Using cpu or mps
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTm1_96_96         Model:              RLinear             
+
+[1mData Loader[0m
+  Data:               ETTm1               Root Path:          ../iTransformer/dataset/ETT-small/
+  Data Path:          ETTm1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            96                  Label Len:          48                  
+  Pred Len:           96                  Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       15                  Batch Size:         128                 
+  Patience:           10                  Learning Rate:      0.005               
+  Des:                norm1_seed2023      Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: mps
+🚀 Lazy Loading: RLinear ...
+>>>>>>>start training : long_term_forecast_ETTm1_96_96_RLinear_ETTm1_ftM_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_norm1_seed2023_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 34369
+val 11425
+test 11425
+	iters: 100, epoch: 1 | loss: 0.3255728
+	speed: 0.0772s/iter; left time: 303.7773s
+	iters: 200, epoch: 1 | loss: 0.3240773
+	speed: 0.0683s/iter; left time: 262.0487s
+Epoch: 1 cost time: 17.963540077209473
+Epoch: 1, Steps: 269 | Train Loss: 0.3553021 Vali Loss: 0.4023935 Test Loss: 0.3457685
+Validation loss decreased (inf --> 0.402393).  Saving model ...
+Updating learning rate to 0.005
+	iters: 100, epoch: 2 | loss: 0.3182774
+	speed: 0.1985s/iter; left time: 727.9836s
+	iters: 200, epoch: 2 | loss: 0.4127887
+	speed: 0.0636s/iter; left time: 226.9137s
+Epoch: 2 cost time: 17.085143089294434
+Epoch: 2, Steps: 269 | Train Loss: 0.3447915 Vali Loss: 0.4169262 Test Loss: 0.3570828
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.0025
+	iters: 100, epoch: 3 | loss: 0.3702733
+	speed: 0.1946s/iter; left time: 661.2213s
+	iters: 200, epoch: 3 | loss: 0.3204048
+	speed: 0.0664s/iter; left time: 218.9812s
+Epoch: 3 cost time: 17.38592219352722
+Epoch: 3, Steps: 269 | Train Loss: 0.3436433 Vali Loss: 0.4095268 Test Loss: 0.3480444
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 0.00125
+	iters: 100, epoch: 4 | loss: 0.3330093
+	speed: 0.1929s/iter; left time: 603.6138s
+	iters: 200, epoch: 4 | loss: 0.3493351
+	speed: 0.0651s/iter; left time: 197.0409s
+Epoch: 4 cost time: 17.14217972755432
+Epoch: 4, Steps: 269 | Train Loss: 0.3427322 Vali Loss: 0.4180164 Test Loss: 0.3562850
+EarlyStopping counter: 3 out of 10
+Updating learning rate to 0.000625
+	iters: 100, epoch: 5 | loss: 0.3318427
+	speed: 0.1916s/iter; left time: 548.0619s
+	iters: 200, epoch: 5 | loss: 0.3481054
+	speed: 0.0617s/iter; left time: 170.3807s
+Epoch: 5 cost time: 16.26671290397644
+Epoch: 5, Steps: 269 | Train Loss: 0.3422296 Vali Loss: 0.4139029 Test Loss: 0.3522338
+EarlyStopping counter: 4 out of 10
+Updating learning rate to 0.0003125
+	iters: 100, epoch: 6 | loss: 0.3589346
+	speed: 0.1921s/iter; left time: 497.6158s
+	iters: 200, epoch: 6 | loss: 0.3441921
+	speed: 0.0632s/iter; left time: 157.3820s
+Epoch: 6 cost time: 17.034135103225708
+Epoch: 6, Steps: 269 | Train Loss: 0.3420896 Vali Loss: 0.4128602 Test Loss: 0.3509000
+EarlyStopping counter: 5 out of 10
+Updating learning rate to 0.00015625
+	iters: 100, epoch: 7 | loss: 0.3808881
+	speed: 0.1956s/iter; left time: 454.2289s
+	iters: 200, epoch: 7 | loss: 0.3587854
+	speed: 0.0640s/iter; left time: 142.1006s
+Epoch: 7 cost time: 17.00969409942627
+Epoch: 7, Steps: 269 | Train Loss: 0.3417814 Vali Loss: 0.4125457 Test Loss: 0.3505610
+EarlyStopping counter: 6 out of 10
+Updating learning rate to 7.8125e-05
+	iters: 100, epoch: 8 | loss: 0.3657673
+	speed: 0.1975s/iter; left time: 405.4501s
+	iters: 200, epoch: 8 | loss: 0.3752738
+	speed: 0.0642s/iter; left time: 125.3440s
+Epoch: 8 cost time: 17.344847917556763
+Epoch: 8, Steps: 269 | Train Loss: 0.3415691 Vali Loss: 0.4100610 Test Loss: 0.3490599
+EarlyStopping counter: 7 out of 10
+Updating learning rate to 3.90625e-05
+	iters: 100, epoch: 9 | loss: 0.3543710
+	speed: 0.2013s/iter; left time: 359.1644s
+	iters: 200, epoch: 9 | loss: 0.3671950
+	speed: 0.0584s/iter; left time: 98.4187s
+Epoch: 9 cost time: 16.800635814666748
+Epoch: 9, Steps: 269 | Train Loss: 0.3416975 Vali Loss: 0.4109750 Test Loss: 0.3494635
+EarlyStopping counter: 8 out of 10
+Updating learning rate to 1.953125e-05
+	iters: 100, epoch: 10 | loss: 0.3155997
+	speed: 0.1925s/iter; left time: 291.6186s
+	iters: 200, epoch: 10 | loss: 0.3046971
+	speed: 0.0590s/iter; left time: 83.4192s
+Epoch: 10 cost time: 16.158560037612915
+Epoch: 10, Steps: 269 | Train Loss: 0.3414704 Vali Loss: 0.4108302 Test Loss: 0.3498862
+EarlyStopping counter: 9 out of 10
+Updating learning rate to 9.765625e-06
+	iters: 100, epoch: 11 | loss: 0.3362930
+	speed: 0.1860s/iter; left time: 231.7791s
+	iters: 200, epoch: 11 | loss: 0.3280899
+	speed: 0.0519s/iter; left time: 59.4854s
+Epoch: 11 cost time: 14.416370868682861
+Epoch: 11, Steps: 269 | Train Loss: 0.3415557 Vali Loss: 0.4112594 Test Loss: 0.3498835
+EarlyStopping counter: 10 out of 10
+Early stopping
+>>>>>>>testing : long_term_forecast_ETTm1_96_96_RLinear_ETTm1_ftM_sl96_ll48_pl96_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_norm1_seed2023_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 11425
+test shape: (11425, 96, 7) (11425, 96, 7)
+test shape: (11425, 96, 7) (11425, 96, 7)
+mse:0.34830430150032043, mae:0.3674776256084442, dtw:Not calculated
+# end: 2026-12-19 01:52:17, seconds: 292.1, returncode: 0
