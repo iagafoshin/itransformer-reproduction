@@ -88,6 +88,9 @@ if __name__ == '__main__':
     parser.add_argument('--test_batch_size', type=int, default=0, help='test batch size, 0 = as in original code')
     parser.add_argument('--test_drop_last', type=int, default=-1, help='test drop_last 0/1, -1 = as in original code')
 
+    # repro: запуск на GPU Apple (MPS). По умолчанию 0: как у авторов, CUDA или CPU
+    parser.add_argument('--use_mps', type=int, default=0, help='1 = use Apple MPS device')
+
     args = parser.parse_args()
 
     fix_seed = args.seed
