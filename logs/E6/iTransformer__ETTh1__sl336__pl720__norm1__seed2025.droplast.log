@@ -1,0 +1,14 @@
+# cwd: iTransformer
+# cmd: /Users/ivanagafoshin/Code/dl-project-agent/.venv-mps/bin/python -u run.py --is_training 0 --root_path ./dataset/ETT-small/ --data_path ETTh1.csv --model_id ETTh1_336_720 --model iTransformer --data ETTh1 --features M --seq_len 336 --pred_len 720 --e_layers 2 --enc_in 7 --dec_in 7 --c_out 7 --des norm1_seed2025 --d_model 512 --d_ff 512 --itr 1 --seed 2025 --use_mps 1 --num_workers 0 --test_batch_size 32 --test_drop_last 1
+# threads: 1
+# start: 2026-12-18 20:46:34
+Args in experiment:
+Namespace(is_training=0, model_id='ETTh1_336_720', model='iTransformer', data='ETTh1', root_path='./dataset/ETT-small/', data_path='ETTh1.csv', features='M', target='OT', freq='h', checkpoints='./checkpoints/', seq_len=336, label_len=48, pred_len=720, enc_in=7, dec_in=7, c_out=7, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=512, moving_avg=25, factor=1, distil=True, dropout=0.1, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=0, itr=1, train_epochs=10, batch_size=32, patience=3, learning_rate=0.0001, des='norm1_seed2025', loss='MSE', lradj='type1', use_amp=False, use_gpu=False, gpu=0, use_multi_gpu=False, devices='0,1,2,3', exp_name='MTSF', channel_independence=False, inverse=False, class_strategy='projection', target_root_path='./data/electricity/', target_data_path='electricity.csv', efficient_training=False, use_norm=True, partial_start_index=0, seed=2025, test_batch_size=32, test_drop_last=1, use_mps=1)
+Use MPS
+>>>>>>>testing : ETTh1_336_720_iTransformer_ETTh1_M_ft336_sl48_ll720_pl512_dm8_nh2_el1_dl512_df1_fctimeF_ebTrue_dtnorm1_seed2025_projection_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+loading model
+test shape: (67, 32, 720, 7) (67, 32, 720, 7)
+test shape: (2144, 720, 7) (2144, 720, 7)
+mse:0.5448804497718811, mae:0.5264284014701843
+# end: 2026-12-18 20:46:38, seconds: 3.9, returncode: 0

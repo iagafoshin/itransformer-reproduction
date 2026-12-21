@@ -1,0 +1,117 @@
+# cwd: TSLib
+# cmd: /Users/ivanagafoshin/Code/dl-project-agent/.venv-mps/bin/python -u run.py --task_name long_term_forecast --is_training 1 --root_path ../iTransformer/dataset/ETT-small/ --data_path ETTh1.csv --model_id ETTh1_336_720 --model RLinear --data ETTh1 --features M --seq_len 336 --label_len 48 --pred_len 720 --enc_in 7 --dec_in 7 --c_out 7 --des norm1_seed2023 --batch_size 128 --learning_rate 0.005 --dropout 0.1 --train_epochs 15 --patience 10 --itr 1 --fix_seed 2023 --gpu_type mps --num_workers 0
+# threads: 1
+# start: 2026-12-18 21:14:27
+Using cpu or mps
+Args in experiment:
+[1mBasic Config[0m
+  Task Name:          long_term_forecast  Is Training:        1                   
+  Model ID:           ETTh1_336_720       Model:              RLinear             
+
+[1mData Loader[0m
+  Data:               ETTh1               Root Path:          ../iTransformer/dataset/ETT-small/
+  Data Path:          ETTh1.csv           Features:           M                   
+  Target:             OT                  Freq:               h                   
+  Checkpoints:        ./checkpoints/      
+
+[1mForecasting Task[0m
+  Seq Len:            336                 Label Len:          48                  
+  Pred Len:           720                 Seasonal Patterns:  Monthly             
+  Inverse:            0                   
+
+[1mModel Parameters[0m
+  Top k:              5                   Num Kernels:        6                   
+  Enc In:             7                   Dec In:             7                   
+  C Out:              7                   d model:            512                 
+  n heads:            8                   e layers:           2                   
+  d layers:           1                   d FF:               2048                
+  Moving Avg:         25                  Factor:             1                   
+  Distil:             1                   Dropout:            0.1                 
+  Embed:              timeF               Activation:         gelu                
+
+[1mRun Parameters[0m
+  Num Workers:        0                   Itr:                1                   
+  Train Epochs:       15                  Batch Size:         128                 
+  Patience:           10                  Learning Rate:      0.005               
+  Des:                norm1_seed2023      Loss:               MSE                 
+  Lradj:              type1               Use Amp:            0                   
+
+[1mGPU[0m
+  Use GPU:            1                   GPU:                0                   
+  Use Multi GPU:      0                   Devices:            0,1,2,3             
+
+[1mDe-stationary Projector Params[0m
+  P Hidden Dims:      128, 128            P Hidden Layers:    2                   
+
+Use GPU: mps
+🚀 Lazy Loading: RLinear ...
+>>>>>>>start training : long_term_forecast_ETTh1_336_720_RLinear_ETTh1_ftM_sl336_ll48_pl720_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_norm1_seed2023_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7585
+val 2161
+test 2161
+Epoch: 1 cost time: 5.155557870864868
+Epoch: 1, Steps: 60 | Train Loss: 0.6226334 Vali Loss: 1.4602813 Test Loss: 0.4688919
+Validation loss decreased (inf --> 1.460281).  Saving model ...
+Updating learning rate to 0.005
+Epoch: 2 cost time: 4.027902126312256
+Epoch: 2, Steps: 60 | Train Loss: 0.5853340 Vali Loss: 1.4392876 Test Loss: 0.4747498
+Validation loss decreased (1.460281 --> 1.439288).  Saving model ...
+Updating learning rate to 0.0025
+Epoch: 3 cost time: 3.4721217155456543
+Epoch: 3, Steps: 60 | Train Loss: 0.5757085 Vali Loss: 1.4191216 Test Loss: 0.4538787
+Validation loss decreased (1.439288 --> 1.419122).  Saving model ...
+Updating learning rate to 0.00125
+Epoch: 4 cost time: 3.350022792816162
+Epoch: 4, Steps: 60 | Train Loss: 0.5702483 Vali Loss: 1.4111230 Test Loss: 0.4528926
+Validation loss decreased (1.419122 --> 1.411123).  Saving model ...
+Updating learning rate to 0.000625
+Epoch: 5 cost time: 2.534370183944702
+Epoch: 5, Steps: 60 | Train Loss: 0.5664862 Vali Loss: 1.4038587 Test Loss: 0.4502726
+Validation loss decreased (1.411123 --> 1.403859).  Saving model ...
+Updating learning rate to 0.0003125
+Epoch: 6 cost time: 2.358711004257202
+Epoch: 6, Steps: 60 | Train Loss: 0.5655419 Vali Loss: 1.4068087 Test Loss: 0.4495801
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 0.00015625
+Epoch: 7 cost time: 2.169005870819092
+Epoch: 7, Steps: 60 | Train Loss: 0.5646720 Vali Loss: 1.4031443 Test Loss: 0.4497009
+Validation loss decreased (1.403859 --> 1.403144).  Saving model ...
+Updating learning rate to 7.8125e-05
+Epoch: 8 cost time: 2.0308589935302734
+Epoch: 8, Steps: 60 | Train Loss: 0.5640508 Vali Loss: 1.4026383 Test Loss: 0.4493116
+Validation loss decreased (1.403144 --> 1.402638).  Saving model ...
+Updating learning rate to 3.90625e-05
+Epoch: 9 cost time: 2.8324151039123535
+Epoch: 9, Steps: 60 | Train Loss: 0.5642872 Vali Loss: 1.4027060 Test Loss: 0.4492955
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 1.953125e-05
+Epoch: 10 cost time: 3.112934112548828
+Epoch: 10, Steps: 60 | Train Loss: 0.5638733 Vali Loss: 1.4025344 Test Loss: 0.4493120
+Validation loss decreased (1.402638 --> 1.402534).  Saving model ...
+Updating learning rate to 9.765625e-06
+Epoch: 11 cost time: 3.384047746658325
+Epoch: 11, Steps: 60 | Train Loss: 0.5637260 Vali Loss: 1.4029630 Test Loss: 0.4492876
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 4.8828125e-06
+Epoch: 12 cost time: 3.292095184326172
+Epoch: 12, Steps: 60 | Train Loss: 0.5637843 Vali Loss: 1.4023664 Test Loss: 0.4492701
+Validation loss decreased (1.402534 --> 1.402366).  Saving model ...
+Updating learning rate to 2.44140625e-06
+Epoch: 13 cost time: 3.6231541633605957
+Epoch: 13, Steps: 60 | Train Loss: 0.5646773 Vali Loss: 1.4027600 Test Loss: 0.4492704
+EarlyStopping counter: 1 out of 10
+Updating learning rate to 1.220703125e-06
+Epoch: 14 cost time: 3.801985025405884
+Epoch: 14, Steps: 60 | Train Loss: 0.5629981 Vali Loss: 1.4024241 Test Loss: 0.4492757
+EarlyStopping counter: 2 out of 10
+Updating learning rate to 6.103515625e-07
+Epoch: 15 cost time: 3.7512431144714355
+Epoch: 15, Steps: 60 | Train Loss: 0.5645685 Vali Loss: 1.4020810 Test Loss: 0.4492742
+Validation loss decreased (1.402366 --> 1.402081).  Saving model ...
+Updating learning rate to 3.0517578125e-07
+>>>>>>>testing : long_term_forecast_ETTh1_336_720_RLinear_ETTh1_ftM_sl336_ll48_pl720_dm512_nh8_el2_dl1_df2048_expand2_dc4_fc1_ebtimeF_dtTrue_norm1_seed2023_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+test shape: (2161, 720, 7) (2161, 720, 7)
+test shape: (2161, 720, 7) (2161, 720, 7)
+mse:0.44844791293144226, mae:0.4613538384437561, dtw:Not calculated
+# end: 2026-12-18 21:15:56, seconds: 88.5, returncode: 0

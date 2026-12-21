@@ -1,0 +1,49 @@
+# cwd: iTransformer
+# cmd: /Users/ivanagafoshin/Code/dl-project-agent/.venv-mps/bin/python -u run.py --is_training 1 --root_path ./dataset/ETT-small/ --data_path ETTh1.csv --model_id ETTh1_720_336 --model iTransformer --data ETTh1 --features M --seq_len 720 --pred_len 336 --e_layers 2 --enc_in 7 --dec_in 7 --c_out 7 --des norm1_seed2024 --d_model 512 --d_ff 512 --itr 1 --seed 2024 --use_mps 1 --num_workers 0
+# threads: 1
+# start: 2026-12-20 02:50:43
+Args in experiment:
+Namespace(is_training=1, model_id='ETTh1_720_336', model='iTransformer', data='ETTh1', root_path='./dataset/ETT-small/', data_path='ETTh1.csv', features='M', target='OT', freq='h', checkpoints='./checkpoints/', seq_len=720, label_len=48, pred_len=336, enc_in=7, dec_in=7, c_out=7, d_model=512, n_heads=8, e_layers=2, d_layers=1, d_ff=512, moving_avg=25, factor=1, distil=True, dropout=0.1, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=0, itr=1, train_epochs=10, batch_size=32, patience=3, learning_rate=0.0001, des='norm1_seed2024', loss='MSE', lradj='type1', use_amp=False, use_gpu=False, gpu=0, use_multi_gpu=False, devices='0,1,2,3', exp_name='MTSF', channel_independence=False, inverse=False, class_strategy='projection', target_root_path='./data/electricity/', target_data_path='electricity.csv', efficient_training=False, use_norm=True, partial_start_index=0, seed=2024, test_batch_size=0, test_drop_last=-1, use_mps=1)
+Use MPS
+>>>>>>>start training : ETTh1_720_336_iTransformer_ETTh1_M_ft720_sl48_ll336_pl512_dm8_nh2_el1_dl512_df1_fctimeF_ebTrue_dtnorm1_seed2024_projection_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7585
+val 2545
+test 2545
+	iters: 100, epoch: 1 | loss: 0.5575650
+	speed: 0.0137s/iter; left time: 31.0551s
+	iters: 200, epoch: 1 | loss: 0.4631371
+	speed: 0.0064s/iter; left time: 13.8835s
+Epoch: 1 cost time: 1.7452099323272705
+Epoch: 1, Steps: 237 | Train Loss: 0.4955789 Vali Loss: 1.3527169 Test Loss: 0.4916833
+Validation loss decreased (inf --> 1.352717).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.3509930
+	speed: 0.0815s/iter; left time: 165.7666s
+	iters: 200, epoch: 2 | loss: 0.3561525
+	speed: 0.0071s/iter; left time: 13.7603s
+Epoch: 2 cost time: 1.6689839363098145
+Epoch: 2, Steps: 237 | Train Loss: 0.3733391 Vali Loss: 1.4330281 Test Loss: 0.5022236
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.3216494
+	speed: 0.0687s/iter; left time: 123.5142s
+	iters: 200, epoch: 3 | loss: 0.3177989
+	speed: 0.0071s/iter; left time: 12.0709s
+Epoch: 3 cost time: 1.7797019481658936
+Epoch: 3, Steps: 237 | Train Loss: 0.3355727 Vali Loss: 1.4840423 Test Loss: 0.5221151
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.3323797
+	speed: 0.0682s/iter; left time: 106.3778s
+	iters: 200, epoch: 4 | loss: 0.2917194
+	speed: 0.0086s/iter; left time: 12.5234s
+Epoch: 4 cost time: 1.8877201080322266
+Epoch: 4, Steps: 237 | Train Loss: 0.3218228 Vali Loss: 1.4836093 Test Loss: 0.5101174
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : ETTh1_720_336_iTransformer_ETTh1_M_ft720_sl48_ll336_pl512_dm8_nh2_el1_dl512_df1_fctimeF_ebTrue_dtnorm1_seed2024_projection_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2545
+test shape: (2545, 1, 336, 7) (2545, 1, 336, 7)
+test shape: (2545, 336, 7) (2545, 336, 7)
+mse:0.49168306589126587, mae:0.49245142936706543
+# end: 2026-12-20 02:51:33, seconds: 50.3, returncode: 0

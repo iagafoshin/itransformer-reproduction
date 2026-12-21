@@ -1,0 +1,65 @@
+# cwd: iTransformer
+# cmd: /Users/ivanagafoshin/Code/dl-project-agent/.venv-mps/bin/python -u run.py --is_training 1 --root_path ./dataset/ETT-small/ --data_path ETTh1.csv --model_id ETTh1_336_192 --model iTransformer --data ETTh1 --features M --seq_len 336 --pred_len 192 --e_layers 2 --enc_in 7 --dec_in 7 --c_out 7 --des norm1_seed2023 --d_model 256 --d_ff 256 --itr 1 --seed 2023 --use_mps 1 --num_workers 0
+# threads: 1
+# start: 2026-12-18 20:40:04
+Args in experiment:
+Namespace(is_training=1, model_id='ETTh1_336_192', model='iTransformer', data='ETTh1', root_path='./dataset/ETT-small/', data_path='ETTh1.csv', features='M', target='OT', freq='h', checkpoints='./checkpoints/', seq_len=336, label_len=48, pred_len=192, enc_in=7, dec_in=7, c_out=7, d_model=256, n_heads=8, e_layers=2, d_layers=1, d_ff=256, moving_avg=25, factor=1, distil=True, dropout=0.1, embed='timeF', activation='gelu', output_attention=False, do_predict=False, num_workers=0, itr=1, train_epochs=10, batch_size=32, patience=3, learning_rate=0.0001, des='norm1_seed2023', loss='MSE', lradj='type1', use_amp=False, use_gpu=False, gpu=0, use_multi_gpu=False, devices='0,1,2,3', exp_name='MTSF', channel_independence=False, inverse=False, class_strategy='projection', target_root_path='./data/electricity/', target_data_path='electricity.csv', efficient_training=False, use_norm=True, partial_start_index=0, seed=2023, test_batch_size=0, test_drop_last=-1, use_mps=1)
+Use MPS
+>>>>>>>start training : ETTh1_336_192_iTransformer_ETTh1_M_ft336_sl48_ll192_pl256_dm8_nh2_el1_dl256_df1_fctimeF_ebTrue_dtnorm1_seed2023_projection_0>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8113
+val 2689
+test 2689
+	iters: 100, epoch: 1 | loss: 0.5128956
+	speed: 0.0284s/iter; left time: 69.0342s
+	iters: 200, epoch: 1 | loss: 0.4539327
+	speed: 0.0122s/iter; left time: 28.5060s
+Epoch: 1 cost time: 3.697072744369507
+Epoch: 1, Steps: 253 | Train Loss: 0.4798433 Vali Loss: 0.9530374 Test Loss: 0.4402823
+Validation loss decreased (inf --> 0.953037).  Saving model ...
+Updating learning rate to 0.0001
+	iters: 100, epoch: 2 | loss: 0.4028077
+	speed: 0.2964s/iter; left time: 645.5128s
+	iters: 200, epoch: 2 | loss: 0.3754088
+	speed: 0.0237s/iter; left time: 49.2849s
+Epoch: 2 cost time: 6.156192064285278
+Epoch: 2, Steps: 253 | Train Loss: 0.4103909 Vali Loss: 0.9470258 Test Loss: 0.4461025
+Validation loss decreased (0.953037 --> 0.947026).  Saving model ...
+Updating learning rate to 5e-05
+	iters: 100, epoch: 3 | loss: 0.4144571
+	speed: 0.1753s/iter; left time: 337.5447s
+	iters: 200, epoch: 3 | loss: 0.3804602
+	speed: 0.0121s/iter; left time: 22.1729s
+Epoch: 3 cost time: 3.0435190200805664
+Epoch: 3, Steps: 253 | Train Loss: 0.3845437 Vali Loss: 0.9395787 Test Loss: 0.4485706
+Validation loss decreased (0.947026 --> 0.939579).  Saving model ...
+Updating learning rate to 2.5e-05
+	iters: 100, epoch: 4 | loss: 0.3697418
+	speed: 0.1597s/iter; left time: 267.0290s
+	iters: 200, epoch: 4 | loss: 0.3762484
+	speed: 0.0177s/iter; left time: 27.8277s
+Epoch: 4 cost time: 4.561615943908691
+Epoch: 4, Steps: 253 | Train Loss: 0.3724277 Vali Loss: 0.9433246 Test Loss: 0.4517520
+EarlyStopping counter: 1 out of 3
+Updating learning rate to 1.25e-05
+	iters: 100, epoch: 5 | loss: 0.4236868
+	speed: 0.1711s/iter; left time: 242.8131s
+	iters: 200, epoch: 5 | loss: 0.3441373
+	speed: 0.0123s/iter; left time: 16.2131s
+Epoch: 5 cost time: 3.132411241531372
+Epoch: 5, Steps: 253 | Train Loss: 0.3671426 Vali Loss: 0.9413993 Test Loss: 0.4520667
+EarlyStopping counter: 2 out of 3
+Updating learning rate to 6.25e-06
+	iters: 100, epoch: 6 | loss: 0.3204766
+	speed: 0.1199s/iter; left time: 139.7586s
+	iters: 200, epoch: 6 | loss: 0.3854564
+	speed: 0.0103s/iter; left time: 10.9309s
+Epoch: 6 cost time: 2.647351026535034
+Epoch: 6, Steps: 253 | Train Loss: 0.3643377 Vali Loss: 0.9421232 Test Loss: 0.4522163
+EarlyStopping counter: 3 out of 3
+Early stopping
+>>>>>>>testing : ETTh1_336_192_iTransformer_ETTh1_M_ft336_sl48_ll192_pl256_dm8_nh2_el1_dl256_df1_fctimeF_ebTrue_dtnorm1_seed2023_projection_0<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2689
+test shape: (2689, 1, 192, 7) (2689, 1, 192, 7)
+test shape: (2689, 192, 7) (2689, 192, 7)
+mse:0.44857057929039, mae:0.44749921560287476
+# end: 2026-12-18 20:42:37, seconds: 153.5, returncode: 0
