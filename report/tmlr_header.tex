@@ -1,0 +1,13 @@
+% Преамбула для отчета в стиле TMLR (tmlr.sty из github.com/JmlrOrg/tmlr-style-file).
+% Сборка из папки report/:
+% pandoc report.md -o report.pdf -H tmlr_header.tex --pdf-engine=xelatex -f markdown+tex_math_dollars-implicit_figures -V fontsize=10pt -V lang=ru -V colorlinks=true
+\usepackage[preprint]{tmlr}
+\usepackage[TU]{fontenc}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont[Scale=0.85]{Menlo}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\fontsize{9}{11}\selectfont}
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
